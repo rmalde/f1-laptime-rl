@@ -17,7 +17,7 @@ https://github.com/rmalde/f1-laptime-rl/raw/main/media/showcase.mp4
   - `progress` is the fraction of the lap completed.
   - `time_score` falls linearly from 1 at a 60 s lap to 0 at 180 s, and is only earned by finishing.
   - Any finished lap therefore beats any crash, and faster beats slower.
-- **Sandbox.** The model's code runs in a separate, unprivileged process with a scrubbed environment and CPU and time limits. It can read observations and return actions, but it can't touch the simulator, the lap timer, or API credentials.
+- **Sandbox.** The model's code runs in a separate, unprivileged process with a scrubbed environment and CPU and time limits. It can read observations and return actions, but it can't touch the simulator, the lap timer, or API credentials. An audit hook in that process blocks the standard library's usual file, network and subprocess calls, as the prompt promises. It's a guard, not a hard boundary.
 
 ## Results
 
@@ -71,6 +71,9 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 # graphics: same, plus an HTML replay with every car on the same clock
 .venv/bin/python f1.py sim examples/*.py --render
+
+# sandbox checks + reference lap times
+.venv/bin/python tests/test_sandbox.py
 ```
 
 With a `TRAJECTORY_API_KEY`:
